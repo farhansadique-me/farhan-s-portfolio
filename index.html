@@ -220,6 +220,8 @@ section{position:relative}
 
 /* ---------- contact ---------- */
 article.proj{scroll-margin-top:90px}
+.sub-title{font:800 clamp(24px,5vw,34px)/1.1 var(--display);text-transform:uppercase;margin:56px 0 22px}
+.sub-title em{text-transform:none;font-weight:400}
 .proj .more{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .proj .more img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in}
 #works{scroll-margin-top:60px}
@@ -325,6 +327,8 @@ footer nav a:hover{color:#fff}
       <a class="btn ghost" id="works-all" href="#" target="_blank" rel="noopener">Open full folder <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
     </div>
     <div class="works-grid" id="works-grid"></div>
+    <h3 class="sub-title">Motion <em>Graphics</em></h3>
+    <div class="works-grid" id="motion-grid"></div>
   </section>
 
   <section id="gallery" class="wrap" hidden>
@@ -388,6 +392,10 @@ var PROJECTS = [
 ];
 
 /* Videos live on Google Drive. Edit the title and note of each one; id is the part of the Drive link between /d/ and /view. */
+/* Motion graphics: add one line per video (Drive file id, title, thumbnail). */
+var MOTION = [
+  {id:'1Z8n0lSI7Y1EjgQ8kmCCLr6BVricnDfc1',title:'Anuronon AI',note:'Motion graphics',thumb:'mg1.jpg'}
+];
 var FOLDER = 'https://drive.google.com/drive/folders/1bzkOtf5RUzPjruEAva7ofToS8l1BU_Kp';
 var WORKS = [
   {id:'1NpDpZeK10u_I9O7h3pH4rbLMZqXi8ZD0',title:'Bashundhara Khata Ad Competition',note:'Video on Google Drive',thumb:'thumb1.jpg'},
@@ -426,12 +434,14 @@ document.getElementById('projects').innerHTML=PROJECTS.map(function(p,i){
   return '<article class="proj rv" id="p'+i+'"><div class="shot'+((p.img||p.video)?' has':'')+'" data-i="'+i+'">'+media+'</div>'+(p.more?'<div class="more">'+p.more.map(function(s){return '<img src="'+s+'" data-m="'+s+'" alt="'+p.t+' '+p.i+' photo" loading="lazy">'}).join('')+'</div>':'')+'<div class="no">0'+(i+1)+' · '+p.m+'</div>'+
   '<h3>'+p.t+' <em>'+p.i+'</em><br>'+p.r+'</h3><p>'+p.d+'</p></article>'}).join('');
 
-document.getElementById('works-grid').innerHTML=WORKS.map(function(w,i){
+function cards(list){return list.map(function(w,i){
   return '<a class="wk rv'+(w.thumb?' th':'')+'" href="https://drive.google.com/file/d/'+w.id+'/view" target="_blank" rel="noopener" aria-label="Play '+w.title+' on Google Drive"'+(w.thumb?' style="--thumb:url('+w.thumb+')"':'')+'>'+
   '<span class="chipv">VIDEO</span><span class="wn">0'+(i+1)+'</span>'+
   '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'+
   '<span class="meta"><span class="wt">'+w.title+'</span><span class="wd">'+w.note+'</span>'+
-  '<span class="scrub"><i></i></span><span class="wd2">Play on Drive '+arrow.replace('<svg','<svg width="10" height="10"')+'</span></span></a>'}).join('');
+  '<span class="scrub"><i></i></span><span class="wd2">Play on Drive '+arrow.replace('<svg','<svg width="10" height="10"')+'</span></span></a>'}).join('')}
+document.getElementById('works-grid').innerHTML=cards(WORKS);
+document.getElementById('motion-grid').innerHTML=cards(MOTION);
 document.getElementById('works-all').href=FOLDER;
 
 /* gallery: GALLERY = [{img:'url'} or {video:'url', img:'poster'}, caption:'...'] */
