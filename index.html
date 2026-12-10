@@ -220,6 +220,8 @@ section{position:relative}
 
 /* ---------- contact ---------- */
 article.proj{scroll-margin-top:90px}
+.proj .more{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.proj .more img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in}
 #works{scroll-margin-top:60px}
 #contact{padding:14svh 0 8svh;position:relative}
 #contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 30%,rgba(157,180,255,.08),transparent 70%);pointer-events:none}
@@ -381,7 +383,8 @@ var PROJECTS = [
   {t:'Grand',i:'finalist',r:'SUST Speakers\' Club',m:'Sep 2026 – Present',d:'Grand Finalist in the public speaking competition run by Shahjalal University Speakers\' Club (SUSC).',tag:'SUSC',img:'susc.jpg'},
   {t:'Departmental',i:'executive',r:'SUST Career Club',m:'Sep 2026 – Present · Part-time',d:'Team management and motivation for the club, including Talent Hunt \'26 recognition.',tag:'SCC',img:'career-club.jpg'},
   {t:'Executive',i:'board',r:'International Leadership Competition',m:'Sep 2026',d:'Executive Board Member at the International Leadership Competition (ILC).',tag:'ILC',img:'ilc.jpg'},
-  {t:'Campus',i:'ambassador',r:'EKSATHE.COM',m:'Oct 2026 – Present',d:'Brand ambassadorship and teamwork as the Campus Ambassador for Shahjalal University of Science and Technology.',tag:'EKSATHE',img:'eksathe.jpg'}
+  {t:'Campus',i:'ambassador',r:'EKSATHE.COM',m:'Oct 2026 – Present',d:'Brand ambassadorship and teamwork as the Campus Ambassador for Shahjalal University of Science and Technology.',tag:'EKSATHE',img:'eksathe.jpg'},
+  {t:'BCS Carnival',i:'2.0',r:'SUST Career Club',m:'28 Nov 2026 · Central Auditorium, SUST',d:'Part of organising BCS Carnival 2.0, from preparation to execution. 1,000+ participants showed up and took the mock test.',tag:'BCS',img:'bcs-team.jpg',more:['bcs-me.jpg','bcs-volunteers.jpg','bcs-mocktest.jpg','bcs-auditorium.jpg']}
 ];
 
 /* Videos live on Google Drive. Edit the title and note of each one; id is the part of the Drive link between /d/ and /view. */
@@ -420,7 +423,7 @@ document.getElementById('svc').innerHTML=SERVICES.map(function(s,i){
 document.getElementById('projects').innerHTML=PROJECTS.map(function(p,i){
   var media=p.video?'<video src="'+p.video+'" '+(p.img?'poster="'+p.img+'" ':'')+'muted loop playsinline autoplay preload="metadata"></video>':
               p.img?'<img src="'+p.img+'" alt="'+p.r+'" loading="lazy">':'<span class="tag">'+p.tag+'</span>';
-  return '<article class="proj rv" id="p'+i+'"><div class="shot'+((p.img||p.video)?' has':'')+'" data-i="'+i+'">'+media+'</div><div class="no">0'+(i+1)+' · '+p.m+'</div>'+
+  return '<article class="proj rv" id="p'+i+'"><div class="shot'+((p.img||p.video)?' has':'')+'" data-i="'+i+'">'+media+'</div>'+(p.more?'<div class="more">'+p.more.map(function(s){return '<img src="'+s+'" data-m="'+s+'" alt="'+p.t+' '+p.i+' photo" loading="lazy">'}).join('')+'</div>':'')+'<div class="no">0'+(i+1)+' · '+p.m+'</div>'+
   '<h3>'+p.t+' <em>'+p.i+'</em><br>'+p.r+'</h3><p>'+p.d+'</p></article>'}).join('');
 
 document.getElementById('works-grid').innerHTML=WORKS.map(function(w,i){
@@ -448,6 +451,7 @@ lb.addEventListener('click',closeLB);
 addEventListener('keydown',function(e){if(e.key==='Escape')closeLB()});
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-g]'); if(g){openLB(GALLERY[+g.dataset.g]);return}
+  var m=e.target.closest('[data-m]'); if(m){openLB({img:m.dataset.m});return}
   var p=e.target.closest('.shot.has'); if(p){openLB(PROJECTS[+p.dataset.i])}
 });
 
